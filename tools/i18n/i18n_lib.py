@@ -74,8 +74,8 @@ _STRINGS.pop("_note", None)
 # Developer and publisher, exactly as the Steam page shows them. They appear on every language page.
 DEVELOPER = "Tommy Allen"
 PUBLISHER = "Rusty Nuts Studios LLC"
-TRAILER_REL = "media/trailer/eggregious-trailer-30s-v1.mp4"
-POSTER_REL = "media/trailer/eggregious-trailer-30s-v1-poster.jpg"
+TRAILER_REL = "media/trailer/eggregious-gameplay-trailer-30s.mp4"
+POSTER_REL = "media/trailer/eggregious-gameplay-trailer-30s-poster.jpg"
 
 
 def playtest_open():

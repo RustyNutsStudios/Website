@@ -35,11 +35,11 @@ WORK = Path(__file__).resolve().parent / "_work"
 OUT_IMG = L.ROOT / "images" / "eggregious" / "i18n"
 OUT_GIF = L.ROOT / "media" / "gifs"
 OUT_KIT = L.ROOT / "media-kit"
-TRAILER = L.ROOT / "media" / "trailer" / "eggregious-trailer-30s-v1.mp4"
-POSTER = L.ROOT / "media" / "trailer" / "eggregious-trailer-30s-v1-poster.jpg"
-# The trailer is the copy that already exists (same cut, 9.2 MB), used once by the page and the kits. No re-encode.
-TRAILER_SRC = ART / "19 TRAILERS" / "EGGREGIOUS_main_trailer_30s_v1_UNDER10MB.mp4"
-POSTER_SRC = ART / "19 TRAILERS" / "EGGREGIOUS_main_trailer_30s_v1_THUMB.jpg"
+TRAILER = L.ROOT / "media" / "trailer" / "eggregious-gameplay-trailer-30s.mp4"
+POSTER = L.ROOT / "media" / "trailer" / "eggregious-gameplay-trailer-30s-poster.jpg"
+# The main trailer is the Gameplay Trailer (Tommy, 11 Dec 2026). Existing web copy, byte for byte. No re-encode.
+TRAILER_SRC = ART / "19 TRAILERS" / "EGGREGIOUS_gameplay_trailer_30s_UNDER10MB.mp4"
+POSTER_SRC = ART / "19 TRAILERS" / "EGGREGIOUS_gameplay_trailer_30s_THUMB.jpg"
 LOOSE = L.ROOT / "media-kit" / "en"   # the English kit unzipped, for the press page's direct links
 PREVIEW = {  # web previews of the English capsule set, for the press page
     "header_920x430.jpg": "press-header-capsule.jpg",
