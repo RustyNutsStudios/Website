@@ -4,8 +4,8 @@ tools/playtest.json says whether the playtest is open. This script rewrites ever
 region in the hand-written English pages to match, then rebuilds the generated pages
 (the six localised pages and press.html), which read the same file.
 
-    closed (open: false)  no Discord link, no Request Access line, no playtest wording.
-                          The only call to action is Wishlist on Steam.
+    closed (open: false)  no Request Access line, no playtest wording, and the Discord link only in the
+                          home page Community block. The only call to action is Out now on Steam.
     open   (open: true)   the Play button (Discord invite), the three playtest steps with the
                           Steam Request Access line, and the playtest FAQ answers come back.
 
@@ -39,17 +39,17 @@ def play(cls):
 
 
 # ---- the FAQ questions that change with the switch -------------------------------------------------
-Q_WHEN_OPEN = "Release date to be announced. A playtest comes first, with access through Steam in waves."
-Q_WHEN_CLOSED = "Release date to be announced."
+Q_WHEN_OPEN = "It is out now. EGGREGIOUS came out on Steam on 24 December 2026."
+Q_WHEN_CLOSED = Q_WHEN_OPEN
 
 
 def faq_jsonld(open_):
     qs = [
         ("What is EGGREGIOUS?", L.read_store(L.BY_CODE["en"])[0] + " Made in Unreal Engine 5 by Rusty Nuts Studios."),
         ("When is it out?", Q_WHEN_OPEN if open_ else Q_WHEN_CLOSED),
-        ("How much will it cost?", "To be announced. The Steam page will carry the price when it is set."),
-        ("What platforms?", "Windows PC, on Steam. Other platforms to be announced. Language: English."),
-        ("Does it support a controller?", "To be announced. The Steam page does not list controller support yet."),
+        ("How much will it cost?", "$4.99 in US dollars, with 40% off until 7 January 2027. The Steam page shows the price in your currency."),
+        ("What platforms?", "Windows PC, on Steam. Other platforms to be announced. Languages: English, German, Spanish, Japanese, Brazilian Portuguese, Russian and Simplified Chinese."),
+        ("Does it support a controller?", "Yes. Full controller support, including DualShock and DualSense."),
     ]
     if open_:
         qs += [
@@ -62,11 +62,11 @@ def faq_jsonld(open_):
     if open_:
         qs.append(("Is the playtest the demo?", "No. The playtest is a limited test with access in waves through Steam. A public demo is to be announced."))
     else:
-        qs.append(("Is there a demo?", "To be announced."))
+        qs.append(("Is there a demo?", "Yes, there is a free demo on Steam."))
     qs += [
-        ("Can I stream it or make videos?", "To be announced."),
+        ("Can I stream it or make videos?", "Yes."),
         ("Who makes it?", "Tommy Allen at Rusty Nuts Studios, a solo studio in Tbilisi, Georgia, in Unreal Engine 5. Publisher: Rusty Nuts Studios LLC."),
-        ("Where do I follow it?", "Rusty Nuts Studios on TikTok, Instagram and YouTube (@rustynutsgames), the wishlist on Steam, and the devlog on this site."),
+        ("Where do I follow it?", "Rusty Nuts Studios on TikTok, Instagram and YouTube (@rustynutsgames), the Steam page, and the devlog on this site."),
     ]
     rows = ",\n".join(
         '{"@type":"Question","name":' + json.dumps(n, ensure_ascii=False) + ',"acceptedAnswer":{"@type":"Answer","text":' + json.dumps(t, ensure_ascii=False) + "}}"
@@ -93,8 +93,8 @@ FAQ_WHEN_OPEN = f"""<details class="faq" id="when">
 FAQ_WHEN_CLOSED = f"""<details class="faq" id="when">
     <summary>When is it out?</summary>
     <div class="faq-a">
-        <p><span class="tba">To be announced</span> No release date yet.</p>
-        <p><a href="{STEAM}" target="_blank" rel="noopener">Wishlist it on Steam</a> and you hear the moment the date is set.</p>
+        <p>It is out now. EGGREGIOUS came out on Steam on 24 December 2026.</p>
+        <p><a href="{STEAM}" target="_blank" rel="noopener">Get it on Steam</a>.</p>
     </div>
 </details>"""
 FAQ_PLAYTEST_OPEN = """<details class="faq" id="playtest">
@@ -121,7 +121,7 @@ FAQ_DEMO_OPEN = """<details class="faq" id="demo">
 FAQ_DEMO_CLOSED = """<details class="faq" id="demo">
     <summary>Is there a demo?</summary>
     <div class="faq-a">
-        <p><span class="tba">To be announced</span></p>
+        <p>Yes, there is a free demo on Steam.</p>
     </div>
 </details>"""
 
@@ -135,14 +135,14 @@ def variants(open_):
     return {
         "play-egg": play("btn-egg") if open_ else "",
         "play-primary": play("btn-primary") if open_ else "",
-        "index-label": '<p class="section-label">Playtest on Discord</p>' if open_ else '<p class="section-label">In Development</p>',
-        "index-badge": '<div class="game-badge">Playtest</div>' if open_ else '<div class="game-badge">In Development</div>',
+        "index-label": '<p class="section-label">Playtest on Discord</p>' if open_ else '<p class="section-label">Out Now</p>',
+        "index-badge": '<div class="game-badge">Playtest</div>' if open_ else '<div class="game-badge">Out Now</div>',
         # the card carries the locked English short description as written (the same in both states)
         "index-card-desc": '<p class="game-desc">' + html.escape(L.read_store(L.BY_CODE["en"])[0], quote=False) + "</p>",
-        # the Community block: the Discord link uses the invite of record and exists only while the switch is open
+        # the Community block: the Discord is the studio's, so its link shows in both states (24 Dec 2026)
         "index-community-text": COMMUNITY_P % ("We're building in public. Follow along, join the Discord, or just watch from a distance. No spam." if open_
-                                               else "We're building in public. Follow along, or just watch from a distance. No spam."),
-        "index-community-link": COMMUNITY_DISCORD.replace("{DISCORD}", L.DISCORD).rstrip("\n") if open_ else "",
+                                               else "We're building in public. Follow along, join the Discord, or just watch from a distance. No spam."),
+        "index-community-link": COMMUNITY_DISCORD.replace("{DISCORD}", L.DISCORD).rstrip("\n"),
         "faq-head-a": ('<title>EGGREGIOUS FAQ — what it is, when, platforms, the playtest</title>\n'
                        '<meta name="description" content="Twelve questions about EGGREGIOUS: what it is, when it is out, price, platforms, controller support, the playtest and how to join it, system specs, the demo, streaming, who makes it, where to follow.">') if open_ else
                       ('<title>EGGREGIOUS FAQ — what it is, when, platforms, price</title>\n'

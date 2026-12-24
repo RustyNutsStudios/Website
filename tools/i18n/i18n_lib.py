@@ -14,7 +14,7 @@ I18N = ROOT / "tools" / "i18n"
 BASE = "https://rustynutsstudios.com"
 STEAM_BASE = "https://store.steampowered.com/app/4036510/EGGREGIOUS/"
 DISCORD = "https://discord.gg/ShP2fYkxZq"
-UTM = "utm_source=website&utm_medium=web&utm_campaign=playtest"
+UTM = "utm_source=website&utm_medium=web&utm_campaign=out_now"
 
 # cap = which capsule set carries this language's title (de, es and pt-br use the English set)
 LANGS = [
@@ -38,17 +38,17 @@ GIF_SIZE = (616, 347)
 
 SHOTS = [  # (source stem in STEAM_SHOTS, short name used in file names)
     ("11_late_night_a", "late-night"),
-    ("04_night_lit_up_bugs_a", "night-lit-up-bugs"),
+    ("01_JUNGLE_RAIN_FIRE_b", "jungle-rain-fire"),
     ("25_chain_lightning_horde_a", "chain-lightning-horde"),
     ("15_snow_drop_a", "snow-drop"),
     ("18_centipede_incoming_a", "centipede-incoming"),
     ("26_hive_mother_fight_a", "hive-mother-fight"),
     ("06_gold_chest_epic_b", "gold-chest-epic"),
-    ("13_choose_your_egg_a", "choose-your-egg"),
+    ("06_DESERT_STORM_a", "desert-storm"),
     ("09_poster_hold_the_line_b", "poster-hold-the-line"),
-    ("02_request_troops_b", "request-troops"),
-    ("14_choose_a_weapon_a", "choose-a-weapon"),
-    ("01_hold_the_line_b", "hold-the-line"),
+    ("10_JUNGLE_DROP_a", "jungle-drop"),
+    ("04_SNOW_ICE_a", "snow-ice"),
+    ("09_SIEGE_CENTIPEDES_a", "siege-centipedes"),
 ]
 
 
@@ -191,7 +191,7 @@ def fact_sheet(lang):
         f"{s('fs_publisher', code)}: {PUBLISHER}",
         f"{s('fs_platform', code)}: Windows PC",
         f"{s('fs_steam', code)}: {STEAM_BASE}?l={lang['steam']}",
-        f"{s('fs_release', code)}: {s('fs_tba', code)}",
+        f"{s('fs_release', code)}: {s('fs_date', code)}",
         "",
         f"{s('fs_short', code)}",
         short,

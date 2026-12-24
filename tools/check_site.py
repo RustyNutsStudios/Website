@@ -93,7 +93,7 @@ def need(f, needle, label):
 
 
 def src_no_utm(f):
-    return raw[f].replace("utm_campaign=playtest", "utm_campaign=XX")
+    return raw[f].replace(UTM, "utm=XX")
 
 
 # ---- the old site: Hard Boiled gone, Nidgets and F.I.E.L.D. kept ----
@@ -120,12 +120,12 @@ if (ROOT / "press").exists():
     fail("the old press/ folder is still present (the kit lives in media-kit/)")
 
 # ---- the playtest switch ----
-UTM = "utm_source=website&utm_medium=web&utm_campaign=playtest"
+UTM = L.UTM
 EGG_PAGES = ("eggregious.html", "index.html", "press.html", "faq.html", "devlog.html")
 LOCAL_PAGES = tuple(l["file"] for l in L.LANGS[1:])
 for f in EGG_PAGES:
-    need(f, "store.steampowered.com/app/4036510/EGGREGIOUS/?", "Steam wishlist link")
-    need(f, UTM, "wishlist UTM")
+    need(f, "store.steampowered.com/app/4036510/EGGREGIOUS/?", "Steam link")
+    need(f, UTM, "Steam link UTM")
     if "<!-- ps:" in raw.get(f, "") and raw[f].count("<!-- ps:") != raw[f].count("<!-- /ps:"):
         fail(f"{f}: unbalanced playtest-switch markers")
 if OPEN:
@@ -137,27 +137,39 @@ if OPEN:
 else:
     for f in EGG_PAGES + LOCAL_PAGES:
         s = src_no_utm(f)
-        if "discord.gg/ShP2fYkxZq" in s:
+        if f != "index.html" and "discord.gg/ShP2fYkxZq" in s:  # the home Community block carries the studio Discord
             fail(f"{f}: Discord invite present while the playtest is closed")
         if re.search(r"Request Access", s):
             fail(f"{f}: Request Access present while the playtest is closed")
-        if re.search(r"discord", s, re.I):
+        if f != "index.html" and re.search(r"discord", s, re.I):
             fail(f"{f}: the word Discord present while the playtest is closed")
         if re.search(r"[Pp]laytest", s):
             fail(f"{f}: playtest wording present while the playtest is closed")
         if "PLAY THE TEST" in s:
             fail(f"{f}: PLAY THE TEST present while the playtest is closed")
-    # the one call to action is Wishlist
-    for f in ("eggregious.html", "press.html", "faq.html", "devlog.html") + LOCAL_PAGES:
-        if "Wishlist on Steam" not in raw.get(f, "") and f not in LOCAL_PAGES:
-            fail(f"{f}: no Wishlist on Steam button")
+# the game is out (24 Dec 2026): the one call to action is Out now on Steam, and nothing says Wishlist
+for f in ("index.html", "eggregious.html", "press.html", "faq.html", "devlog.html"):
+    need(f, "Out now on Steam", "the Out now on Steam button")
+for f in EGG_PAGES + LOCAL_PAGES:
+    if re.search(r"wishlist", raw.get(f, ""), re.I):
+        fail(f"{f}: wishlist wording on the page (the game is out)")
 for f in pages:
     if "PLAY THE TEST" in raw[f]:
         fail(f"{f}: the old button wording PLAY THE TEST is still there")
 if "eggregious-zh.html" in raw and re.search(r"discord", raw["eggregious-zh.html"], re.I):
     fail("eggregious-zh.html: Discord appears (the Chinese page never shows Discord, switch on or off)")
-if "index.html" in raw and "dsc.gg" in raw["index.html"]:
-    fail("index.html: the dead Discord vanity dsc.gg is linked (use the invite of record, and only while the switch is open)")
+for f in pages:
+    for dead in ("dsc.gg", "fab.com/listings", "tommyallenacoustics.com"):  # all dead when checked on 24 Dec 2026
+        if dead in raw[f]:
+            fail(f"{f}: dead link {dead}")
+need("index.html", L.DISCORD, "the studio Discord invite")
+need("field.html", L.DISCORD, "the studio Discord invite")
+# ---- FIELD: the S15 art (24 Dec 2026), the store name without dots, no old whitebox pictures ----
+for f in pages:
+    if "F.I.E.L.D" in vis[f]:
+        fail(f"{f}: the old name with dots (the store name is FIELD)")
+    if re.search(r"images/field-[a-z]", raw[f]):
+        fail(f"{f}: an old FIELD picture is still used (use images/field/)")
 for f in EGG_PAGES + LOCAL_PAGES:
     if f in raw and re.search(r"\bkeys?\b", re.sub(r"<!--.*?-->", "", raw[f], flags=re.S), re.I):
         fail(f"{f}: the word key/keys appears")
@@ -388,7 +400,7 @@ for lang in L.LANGS:
     for seg in L.about_plain_segments(about):
         if seg not in sheet:
             fail(f"{fs.name}: approved About text missing: {seg[:40]}")
-    if L.s("fs_figures", code) not in sheet or L.s("fs_tba", code) not in sheet:
+    if L.s("fs_figures", code) not in sheet or L.s("fs_date", code) not in sheet:
         fail(f"{fs.name}: figures line or release line missing")
     if L.DEVELOPER not in sheet or L.PUBLISHER not in sheet:
         fail(f"{fs.name}: developer/publisher missing")
@@ -421,8 +433,8 @@ if not trailer.exists() or trailer.stat().st_size > 95 * 1024 * 1024:
     fail("trailer missing or over 95 MB")
 
 # ---- the main trailer is the Gameplay Trailer (Tommy, 11 Dec 2026): older cuts must not come back anywhere ----
-# MD5 of EGGREGIOUS_gameplay_trailer_30s_UNDER10MB.mp4 (the web copy). Change it only when Tommy picks a new trailer.
-MAIN_TRAILER_MD5 = "898e05919f7fe39b7b794df20a2e1753"
+# MD5 of EGGREGIOUS_out_now_30s_WIDE_UNDER10MB.mp4 (the same trailer with the OUT NOW end card). Change it only when Tommy picks a new trailer.
+MAIN_TRAILER_MD5 = "6411faf9e1010ed9ec7d88bf3b85099d"
 if L.TRAILER_REL != "media/trailer/eggregious-gameplay-trailer-30s.mp4":
     fail(f"trailer path is not the gameplay trailer: {L.TRAILER_REL}")
 if trailer.exists() and hashlib.md5(trailer.read_bytes()).hexdigest() != MAIN_TRAILER_MD5:

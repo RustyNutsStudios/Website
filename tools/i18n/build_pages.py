@@ -76,7 +76,7 @@ FULL_NAV = """<nav id="navbar">
         <li><a href="index.html#about">About</a></li>
         <li><a href="eggregious.html" aria-current="page">EGGREGIOUS</a></li>
         <li><a href="index.html#nidgets">Nidgets</a></li>
-        <li><a href="field.html">F.I.E.L.D.</a></li>
+        <li><a href="field.html">FIELD</a></li>
         <li><a href="index.html#tools">Tools</a></li>
         <li><a href="index.html#community">Community</a></li>
     </ul>
@@ -363,7 +363,7 @@ def press_page():
         <li><a href="index.html#about">About</a></li>
         <li><a href="eggregious.html">EGGREGIOUS</a></li>
         <li><a href="index.html#nidgets">Nidgets</a></li>
-        <li><a href="field.html">F.I.E.L.D.</a></li>
+        <li><a href="field.html">FIELD</a></li>
         <li><a href="index.html#tools">Tools</a></li>
         <li><a href="index.html#community">Community</a></li>
     </ul>
@@ -398,7 +398,7 @@ def press_page():
             <tr><th>Short description</th><td>{esc(short)}</td></tr>
             <tr><th>In the game</th><td>{esc(L.s('fs_figures'))}</td></tr>
             <tr><th>Platform</th><td>Windows PC, on Steam.</td></tr>
-            <tr><th>Release</th><td>To be announced.</td></tr>
+            <tr><th>Release</th><td>24 December 2026, on Steam.</td></tr>
             <tr><th>Steam</th><td><a href="{L.STEAM_BASE}?{L.UTM}" target="_blank" rel="noopener">store.steampowered.com/app/4036510</a></td></tr>
         </table>
         <p class="game-desc" style="margin-top: 18px;"><a href="media-kit/fact-sheet-en.txt" download style="color: var(--egg-gold);">{esc(L.s('kit_factsheet'))} (TXT)</a></p>

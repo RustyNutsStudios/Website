@@ -20,9 +20,11 @@ import i18n_lib as L
 
 ART = Path(r"C:\Users\tgall\Documents\EggregiousSteamUpload")
 CAP = ART / "16 CAPSULE FINAL" / "217"
-SHOTS = Path(r"C:\Users\tgall\Documents\EggregiousCaptures\MEDIA-2026-11-10\STEAM_SHOTS")
-GIFDIR = ART / "22 LOCALISED PAGE" / "gifs" / "r7"
-GIF_SRC = {"eggregious-drop.gif": "slot1_b.gif", "eggregious-lead.gif": "slot2_a.gif", "eggregious-horde.gif": "slot3_b.gif"}
+# Out-now set (24 Dec 2026): no medics and no red crosses in any GIF or screenshot. Keep it that way.
+KIT = ART / "25 OUT NOW WEBSITE KIT 1224"
+SHOTS = KIT / "shots"
+GIFDIR = KIT / "gifs"
+GIF_SRC = {"eggregious-drop.gif": "drop.gif", "eggregious-lead.gif": "lead_clean.gif", "eggregious-horde.gif": "horde_clean.gif"}
 CAPSET = {"en": CAP / "steam", "ru": CAP / "steam_ru", "zh": CAP / "steam_zh", "ja": CAP / "steam_ja"}
 CAPSULES = [  # (source file in a capsule set, name inside the kit)
     ("header_920x430.png", "eggregious-header-capsule-920x430.png"),
@@ -37,8 +39,8 @@ OUT_GIF = L.ROOT / "media" / "gifs"
 OUT_KIT = L.ROOT / "media-kit"
 TRAILER = L.ROOT / "media" / "trailer" / "eggregious-gameplay-trailer-30s.mp4"
 POSTER = L.ROOT / "media" / "trailer" / "eggregious-gameplay-trailer-30s-poster.jpg"
-# The main trailer is the Gameplay Trailer (Tommy, 11 Dec 2026). Existing web copy, byte for byte. No re-encode.
-TRAILER_SRC = ART / "19 TRAILERS" / "EGGREGIOUS_gameplay_trailer_30s_UNDER10MB.mp4"
+# The Gameplay Trailer (Tommy, 11 Dec 2026) with the OUT NOW end card (24 Dec 2026), byte for byte. No re-encode.
+TRAILER_SRC = KIT / "trailer" / "EGGREGIOUS_out_now_30s_WIDE_UNDER10MB.mp4"
 POSTER_SRC = ART / "19 TRAILERS" / "EGGREGIOUS_gameplay_trailer_30s_THUMB.jpg"
 LOOSE = L.ROOT / "media-kit" / "en"   # the English kit unzipped, for the press page's direct links
 PREVIEW = {  # web previews of the English capsule set, for the press page

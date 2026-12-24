@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F.I.E.L.D. — A Co-op Magnetic Climbing Game | Rusty Nuts Studios</title>
+<title>FIELD — A Co-op Magnetic Climbing Game | Rusty Nuts Studios</title>
 <meta name="description" content="You're going up. But you're a magnet. A co-op rage platformer for 1-4 players, in development at Rusty Nuts Studios. Unreal Engine 5, Chaos physics.">
-<meta property="og:title" content="F.I.E.L.D. — You're going up. But you're a magnet.">
+<meta property="og:title" content="FIELD — You're going up. But you're a magnet.">
 <meta property="og:description" content="A co-op rage platformer for 1-4 players. Climb one enormous tower; everybody reaches the top, or nobody finishes.">
-<meta property="og:image" content="images/field-keyart.jpg">
+<meta property="og:image" content="https://rustynutsstudios.com/images/field/field-main-capsule.jpg">
+<meta property="og:image:width" content="1232">
+<meta property="og:image:height" content="706">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +28,7 @@
     <ul class="nav-links" id="navLinks">
         <li><a href="index.html#about">About</a></li>
         <li><a href="eggregious.html">EGGREGIOUS</a></li>
-        <li><a href="field.html">F.I.E.L.D.</a></li>
+        <li><a href="field.html">FIELD</a></li>
         <li><a href="index.html#nidgets">Nidgets</a></li>
         <li><a href="index.html#tools">Tools</a></li>
         <li><a href="index.html#community">Community</a></li>
@@ -38,7 +41,7 @@
 <!-- HERO -->
 <section class="game-section field-accent field-section" id="field-hero" style="padding-top: 140px;">
     <div style="max-width: 1100px; margin: 0 auto;">
-        <img src="images/field-logo.png" alt="F.I.E.L.D." class="field-logo-img">
+        <img src="images/field/field-logo-3d.png" width="680" height="177" alt="FIELD" class="field-logo-img">
         <h1 class="game-title" style="font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin-bottom: 18px;">
             You're going up.<br>But you're a magnet.
         </h1>
@@ -51,7 +54,7 @@
             Here, what holds you together is a <strong>magnetic field</strong> &mdash; and a field pushes
             as hard as it pulls.
         </p>
-        <img src="images/field-keyart.jpg" alt="F.I.E.L.D. key art — a red ball and a blue ball joined by field lines above floating white platforms" class="field-hero-art" style="margin-top: 30px;">
+        <img src="images/field/field-hero.jpg" width="1920" height="620" alt="FIELD key art — a red ball and a blue ball with trails of light, climbing a tower of floating blocks in a night sky" class="field-hero-art" style="margin-top: 30px;">
     </div>
 </section>
 
@@ -97,16 +100,16 @@
 
         <div class="field-shots">
             <figure>
-                <img src="images/field-a-clamp-wall.jpg" alt="A red ball clamped to a large blue charged wall, with its reach ring drawn around it">
-                <figcaption>Clamped to a charged wall &mdash; the ring is your reach.</figcaption>
+                <img src="images/field/field-red-and-blue-snap.jpg" alt="A blue ball and a red ball snapping together in mid-air above dark floating blocks">
+                <figcaption>Red and blue &mdash; opposites snap together.</figcaption>
             </figure>
             <figure>
-                <img src="images/field-g-repel-band.jpg" alt="Two balls held apart above a white platform, matching poles repelling">
-                <figcaption>Matching poles &mdash; held off the surface.</figcaption>
+                <img src="images/field/field-hanging-under-a-block.jpg" alt="A red ball clinging to the underside of a blue charged block">
+                <figcaption>Clinging to the underside of a charged block.</figcaption>
             </figure>
             <figure>
-                <img src="images/field-i-4p-split.jpg" alt="Four-player split screen, four balls with overlapping red and blue field lines">
-                <figcaption>Four players, split screen, running today.</figcaption>
+                <img src="images/field/field-four-player-split-screen.jpg" alt="Four-player split screen, each player standing on a flag">
+                <figcaption>Four players, split screen, one PC.</figcaption>
             </figure>
         </div>
     </div>
@@ -122,25 +125,22 @@
         <p class="game-desc" style="max-width: 820px;">
             The rage loop is established. It's proven, it's fun, and it's great in co-op. We didn't
             invent it &mdash; what we brought is the physics. More players is not more help: it's more
-            chaos, and that's the difficulty dial. There are no checkpoints. You fall, and the height
-            you lose is the punishment &mdash; all of it.
+            chaos, and that's the difficulty dial. Miss, and you drop. The height you
+            lose is the punishment.
         </p>
 
         <div class="field-modes">
             <div class="field-mode">
-                <h4>The Climb</h4>
-                <p>The rage platformer. No checkpoints, no respawn.</p>
-                <span class="status">Playable today</span>
+                <h4>Super Easy</h4>
+                <p>Every magnet is on, and every flag brings you back.</p>
             </div>
             <div class="field-mode">
-                <h4>Midpoint</h4>
-                <p>The world is only solid where the team is. Drift apart and it stops being there.</p>
-                <span class="status">Built &mdash; first playtest ahead</span>
+                <h4>Easy</h4>
+                <p>Earn the magnets. Every flag brings you back.</p>
             </div>
             <div class="field-mode">
-                <h4>Checkpoint</h4>
-                <p>The gentler one. A fall returns you instead of costing you the climb.</p>
-                <span class="status">Specified, not yet built</span>
+                <h4>Standard</h4>
+                <p>Earn the magnets. Only the big flags bring you back.</p>
             </div>
         </div>
     </div>
@@ -157,7 +157,7 @@
         <!-- TODO (Tommy): replace this whole block with the YouTube embed once the video is up.
              Paste the video ID into BOTH places marked VIDEO_ID:
              <div class="field-embed"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0"
-               src="https://www.youtube.com/embed/VIDEO_ID" title="F.I.E.L.D. gameplay"
+               src="https://www.youtube.com/embed/VIDEO_ID" title="FIELD gameplay"
                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                allowfullscreen></iframe></div>
         -->
@@ -173,7 +173,7 @@
 
         <!-- Note kept off the public page, text unchanged (the Hard Boiled section is now the EGGREGIOUS card):
              TODO — Steam page
-             There is no Steam page for F.I.E.L.D. yet. When it exists, a “Wishlist on Steam” button goes here, matching the one on the Hard Boiled section of the home page. Until then this space stays empty rather than linking somewhere that isn't there.
+             There is no Steam page for FIELD yet. When it exists, a “Wishlist on Steam” button goes here, matching the one on the Hard Boiled section of the home page. Until then this space stays empty rather than linking somewhere that isn't there.
         -->
         <div class="field-todo" hidden></div>
     </div>
@@ -185,22 +185,17 @@
 <section class="game-section field-accent" id="state">
     <div style="max-width: 900px; margin: 0 auto;">
         <p class="section-label">Where it actually is</p>
-        <h2 class="section-title" style="margin-bottom: 20px;">A playable prototype &mdash; and it says so.</h2>
+        <h2 class="section-title" style="margin-bottom: 20px;">In development, and playable.</h2>
 
         <p class="game-desc">
-            <strong>It is a prototype, and the world is whitebox.</strong> White boxes, a blue sky, no art
-            pass. Every screenshot on this page is a real frame from the current build, debug lines and
-            all. The mechanics, the netcode and the first pass of audio and VFX are done; the tower is
-            being built now.
+            <strong>FIELD is still being made.</strong> Every screenshot on this page comes from the
+            game itself.
         </p>
 
         <div class="field-honest">
-            What works today: the magnetism, all of it playable &middot; online co-op for two over Steam,
-            with physics prediction on &middot; four players in split screen on one machine &middot; the
-            ending, where the climb finishes when the whole party reaches the top &middot; a level tool
-            &middot; a headless test suite that runs against a packaged build.<br><br>
-            What isn't claimed: online is proven at <strong>two</strong> players, not four. The rule that
-            more players makes it harder is designed and specified, but switched off in the build today.
+            What works today: the magnetism, all of it playable &middot; up to four players in split
+            screen on one PC &middot; solo &middot; the ending, where the climb finishes when everybody
+            reaches the summit.
         </div>
 
         <p class="game-desc">
@@ -211,16 +206,16 @@
 
         <div class="field-shots">
             <figure>
-                <img src="images/field-f-maths-band.jpg" alt="The debug layer: red and blue field lines and velocity readouts drawn over the whitebox level">
-                <figcaption>The debug layer &mdash; the fields and the maths, drawn on screen.</figcaption>
+                <img src="images/field/field-four-on-the-ladder.jpg" alt="Four balls climbing a line of floating blocks towards a flag, with a blue charged plate below them">
+                <figcaption>Four on the climb.</figcaption>
             </figure>
             <figure>
-                <img src="images/field-d-tower-lines.jpg" alt="Looking up the whitebox tower, a ball on a charged blue platform">
-                <figcaption>The climb, in the build today.</figcaption>
+                <img src="images/field/field-claim-the-flag.jpg" alt="A red ball standing on a flag platform high in the sky">
+                <figcaption>Stand on a flag to claim it.</figcaption>
             </figure>
             <figure>
-                <img src="images/field-b-big-plate.jpg" alt="A ball beneath a large dark blue charged surface">
-                <figcaption>A charged surface, seen from underneath.</figcaption>
+                <img src="images/field/field-fields-on-the-tower.jpg" alt="Red and blue fields drawn as beams of light around two balls and a flag">
+                <figcaption>The fields, drawn as light.</figcaption>
             </figure>
         </div>
     </div>
@@ -232,14 +227,15 @@
 <section id="field-contact">
     <div style="max-width: 820px; margin: 0 auto; text-align: center;">
         <p class="section-label">Get in touch</p>
-        <h2 class="section-title">Follow F.I.E.L.D.</h2>
+        <h2 class="section-title">Follow FIELD</h2>
         <p class="game-desc" style="margin-top: 14px;">
             It's being built in public. The Discord is where the work-in-progress goes first.
         </p>
         <div class="social-grid" style="margin-top: 26px;">
-            <a href="https://dsc.gg/rustynutsstudios" target="_blank" rel="noopener" class="social-link">Discord</a>
+            <a href="https://discord.gg/ShP2fYkxZq" target="_blank" rel="noopener" class="social-link">Discord</a>
             <a href="https://www.youtube.com/@rustynutsgames" target="_blank" rel="noopener" class="social-link">YouTube</a>
             <a href="https://www.instagram.com/rustynutsgames/" target="_blank" rel="noopener" class="social-link">Instagram</a>
+            <a href="https://www.tiktok.com/@rustynutsgames" target="_blank" rel="noopener" class="social-link">TikTok</a>
         </div>
         <p class="game-desc" style="margin-top: 30px;">
             <a href="index.html" style="color: var(--yellow); text-decoration: none; font-weight: 600;">&larr; Back to Rusty Nuts Studios</a>

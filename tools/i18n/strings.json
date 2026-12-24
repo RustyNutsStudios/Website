@@ -1,13 +1,13 @@
 {
   "_note": "Interface strings for the localised EGGREGIOUS pages and media kits. Only the English values are written. A language with no value falls back to English and shows up in the translator list printed by build_pages.py. The store text (short description and About) is NOT here: it is the approved Steam text in tools/i18n/store/ and is never edited.",
   "wishlist": {
-    "en": "Wishlist on Steam",
-    "ru": "В желаемое в Steam",
-    "zh": "加入Steam愿望单",
-    "ja": "Steamでウィッシュリストに追加",
-    "de": "Zur Steam-Wunschliste",
-    "es": "Añadir a deseados en Steam",
-    "pt-br": "Lista de desejos na Steam"
+    "en": "Out now on Steam",
+    "ru": "Уже в Steam",
+    "zh": "现已在Steam推出",
+    "ja": "Steamで発売中",
+    "de": "Jetzt auf Steam",
+    "es": "Ya disponible en Steam",
+    "pt-br": "Já disponível na Steam"
   },
   "discord_join": {
     "en": "Join the Discord",
@@ -135,14 +135,14 @@
     "es": "Fecha de lanzamiento",
     "pt-br": "Data de lançamento"
   },
-  "fs_tba": {
-    "en": "To be announced",
-    "ru": "Будет объявлена",
-    "zh": "待定",
-    "ja": "未定",
-    "de": "Wird noch bekannt gegeben",
-    "es": "Por anunciar",
-    "pt-br": "A ser anunciada"
+  "fs_date": {
+    "en": "24 December 2026",
+    "ru": "24 декабря 2026 г.",
+    "zh": "2026年12月24日",
+    "ja": "2026年12月24日",
+    "de": "24. Dezember 2026",
+    "es": "24 de diciembre de 2026",
+    "pt-br": "24 de dezembro de 2026"
   },
   "fs_short": {
     "en": "Short description",
